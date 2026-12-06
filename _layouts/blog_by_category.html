@@ -1,67 +1,35 @@
-<!doctype html>
-<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
-<!--[if (IE 7)&!(IEMobile)]><html class="no-js lt-ie9 lt-ie8" lang="en"><![endif]-->
-<!--[if (IE 8)&!(IEMobile)]><html class="no-js lt-ie9" lang="en"><![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en"><!--<![endif]-->
-<head>
-{% include _head.html %}
-</head>
-
-<body class="post-index">
-
-{% include _browser-upgrade.html %}
-
-{% include _navigation.html %}
-
-{% if page.image.feature %}
-  <div class="image-wrap">
-  <img src=
-    {% if page.image.feature contains 'http' %}
-      "{{ page.image.feature }}"
-    {% else %}
-      "{{ site.url }}/images/{{ page.image.feature }}"
-    {% endif %}
-  alt="{{ page.title }} feature image">
-  {% if page.image.credit %}
-    <span class="image-credit">Photo Credit: <a href="{{ page.image.creditlink }}">{{ page.image.credit }}</a></span>
-  {% endif %}
-  </div><!-- /.image-wrap -->
+---
+layout: desk
+---
+{% comment %}
+  A topic: the same line-printer listing as the index, of the documents in one
+  topic, after the topic's own note
+{% endcomment %}
+{% assign posts = site.categories[page.slug] %}
+{% assign file = page.slug | upcase %}
+<header class="lp-head">
+  <p><span>{{ file | truncate: 12, '' }}.LST</span><span class="lp-center">HUAN TRUONG&rsquo;S PENSIEVE</span><span>PAGE 0001</span></p>
+  <p><span>RUN {{ site.time | date: '%Y-%m-%d' }}</span><span class="lp-center">DOCUMENTS IN [{{ page.name | upcase }}]</span><span><a href="/">&lt; ALL</a></span></p>
+</header>
+<div class="doc-body topic-note">{{ content }}</div>
+{% if posts %}
+<p class="lp-cols" aria-hidden="true"><span class="c-seq">SEQ</span><span class="c-date">DATE</span><span class="c-title">TITLE</span></p>
+<p class="lp-rule" aria-hidden="true"></p>
+{% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% assign seq = posts.size %}
+{% for year in years %}
+<section class="lp-group">
+  <h2 class="visually-hidden">{{ year.name }}</h2>
+  <ol class="lp-rows">
+  {% for post in year.items %}
+    <li><a href="{{ post.url }}"><span class="c-seq">{{ seq | prepend: '000' | slice: -4, 4 }}</span><span class="c-date">{{ post.date | date: '%Y-%m' }}</span><span class="c-title">{{ post.title }}</span></a></li>
+    {% assign seq = seq | minus: 1 %}
+  {% endfor %}
+  </ol>
+  <p class="lp-total">** {{ year.name }} &middot; {{ year.items.size }} DOCUMENT{% if year.items.size != 1 %}S{% endif %}</p>
+</section>
+{% endfor %}
+<p class="lp-grand">*** {{ posts.size }} DOCUMENT{% if posts.size != 1 %}S{% endif %} IN [{{ page.name | upcase }}] &middot; END OF LISTING ***</p>
+{% else %}
+<p class="lp-grand">*** NO DOCUMENTS IN [{{ page.name | upcase }}] ***</p>
 {% endif %}
-
-<div id="main" role="main">
-  <div class="article-author-side">
-    {% include _author-bio.html %}
-  </div>
-  <div id="index">
-	  <!--<h1>{{ page.title }}</h1>-->
-	  <div><h2><!--<a href="/feed.xml"><img src="/asset
-s/xml.gif" alt="RSS XML" /></a>--> Blog posts in <span class="post-category category-{{ page.slug }}">{{ page.name }}</span></h2></div>
-    <div>{{ content }}</div>
-    {% if site.categories[page.slug] %}
-    {% for post in site.categories[page.slug] %}
-
-      <article>
-        {% if post.link %}
-          <p><span class="post-date">{{ post.date | date: '%m/%Y' }}</span> <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a> <a href="{{ post.link }}" target="_blank" title="{{ post.title }}"><i class="fa fa-link"></i></a></p>
-        {% else %}
-          <p><span class="post-date">{{ post.date | date: '%m/%Y' }}</span> <a href="{{ post.url }}">{{ post.title }}</a></p>
-        {% endif %}
-      </article>
-    
-    {% endfor %}
-    {% else %}
-      <p>There are no posts in this category.</p>
-    {% endif %}
-  </div><!-- /#index -->
-</div><!-- /#main -->
-
-<div class="footer-wrap">
-  <footer>
-    {% include _footer.html %}
-  </footer>
-</div><!-- /.footer-wrap -->
-
-{% include _scripts.html %}
-
-</body>
-</html>

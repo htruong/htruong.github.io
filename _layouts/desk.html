@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include _head.html %}
+</head>
+{% comment %}
+  An engineer's desk, about 1974: the punch cards are the navigation, the page
+  is a printout on continuous tractor-feed paper, and a few things lie around it.
+{% endcomment %}
+{% assign here = page.url | remove: 'index.html' %}
+<body class="desk-page {{ page.layout }}">
+<div class="desk">
+  {% comment %} Drawings traced from photographs of the real things (_tools/desk; credits in the footer), at one scale {% endcomment %}
+  <img class="prop sliderule" data-prop="sliderule" draggable="false" src="/assets/images/desk/sliderule.svg" alt="" width="1709" height="290" loading="lazy" decoding="async">
+  {% if page.layout == 'post-index' %}<img class="prop calc" data-prop="calc" draggable="false" src="/assets/images/desk/hp45.svg" alt="" width="810" height="1470" decoding="async">{% endif %}
+
+  <nav class="cards" id="site-nav" aria-label="Site">
+    <a class="card" href="/"{% if here == '/' or page.layout == 'post' or page.layout == 'blog_by_category' %} aria-current="page"{% endif %}><img src="/assets/images/desk/card-blog.svg" alt="" width="2230" height="973"><span class="card-name">Blog</span></a>
+    {% for link in site.data.navigation %}
+    <a class="card" href="{{ link.url }}"{% if here == link.url %} aria-current="page"{% endif %}><img src="/assets/images/desk/card-{{ link.title | downcase }}.svg" alt="" width="2230" height="973"><span class="card-name">{{ link.title }}</span></a>
+    {% endfor %}
+    <a class="card" href="/feed.xml"><img src="/assets/images/desk/card-rss.svg" alt="" width="2230" height="973"><span class="card-name">RSS</span></a>
+  </nav>
+
+  <div class="stack">
+  {% unless page.layout == 'post-index' %}<a class="under-sheet" href="/" aria-label="Back to the listing of documents"><span>PENSIEVE.LST</span></a>{% endunless %}
+  <main class="printout" id="main" role="main">
+    <div class="print-body">
+      {% include _stain.html %}
+      {{ content }}
+      <footer class="print-foot">
+        <div class="foot-line"><span>&copy; {{ site.time | date: '%Y' }} HUAN TRUONG &middot; <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a></span><span><a href="https://github.com/{{ site.owner.github }}">GITHUB</a> <a href="/vc">VCARD</a> <details class="credits"><summary>CREDITS</summary><span class="credits-text">The calculator, slide rule and punch cards were drawn by Claude, Anthropic&rsquo;s AI, from measurements of photographs of real ones. The coffee ring is cut from <a href="https://commons.wikimedia.org/wiki/File:Coffee_Stain_P1000065.JPG">a photograph</a> by Nevit Dilmen (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) and stays under that licence.</span></details></span></div>
+      </footer>
+    </div>
+  </main>
+  </div>
+</div>
+{% include _scripts.html %}
+<script src="/assets/js/hp45.js" defer></script>
+<script src="/assets/js/desk.js" defer></script>
+<script src="/assets/js/pages.js" defer></script>
+<script src="/assets/js/credits.js" defer></script>
+</body>
+</html>

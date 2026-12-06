@@ -2,7 +2,7 @@
 layout: null
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/css" href="{{ '/assets/css/feed.css' | absolute_url }}"?>
+<?xml-stylesheet type="text/css" href="{{ '/assets/css/feed.css' | relative_url }}"?>
 {% comment %}
   Copied from jekyll-feed 0.17.0's template (the plugin skips its own feed when
   this file exists) so the feed can carry a CSS stylesheet instead of XSLT,
@@ -25,17 +25,18 @@ layout: null
   </author>
   {% endif %}
 
-  <h:div class="intro">
-    <h:div class="nav">
-      <h:a href="{{ '/' | absolute_url }}">Blog</h:a>
-      <h:a href="{{ '/projects.html' | absolute_url }}">Pro-<h:br/>jects</h:a>
-      <h:a href="{{ '/about.html' | absolute_url }}">Bio</h:a>
-      <h:a class="rss" href="{{ page.url | absolute_url }}">RSS</h:a>
-    </h:div>
-    <h:h2>RSS feed</h:h2>
-    <h:p>This is the RSS feed for {{ site.title | xml_escape }}. To subscribe, paste this page's address into your feed reader:</h:p>
-    <h:p><h:code>{{ page.url | absolute_url }}</h:code></h:p>
-    <h:p>Latest posts below. <h:a href="{{ '/' | absolute_url }}">See all posts</h:a>.</h:p>
+  <!-- Browsers only: fit the styled feed to phone screens -->
+  <h:meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+  <h:div class="feed-top">
+    <h:header class="lp-head">
+      <h:p><h:span>FEED.XML</h:span><h:span class="lp-center">HUAN TRUONG&#8217;S PENSIEVE</h:span><h:span>PAGE 0001</h:span></h:p>
+      <h:p><h:span>RUN {{ site.time | date: '%Y-%m-%d' }}</h:span><h:span class="lp-center">ATOM FEED &#183; LATEST {{ site.feed.posts_limit | default: 10 }} DOCUMENTS</h:span><h:span><h:a href="{{ '/' | absolute_url }}">&lt; BLOG</h:a></h:span></h:p>
+    </h:header>
+    <h:p class="feed-note">This is the feed of {{ site.title | xml_escape }}. To follow it, paste this page&#8217;s address into your feed reader:</h:p>
+    <h:p class="feed-url"><h:code>{{ page.url | absolute_url }}</h:code></h:p>
+    <h:p class="lp-cols" aria-hidden="true"><h:span class="c-date">DATE</h:span><h:span class="c-title">TITLE AND OPENING LINES</h:span></h:p>
+    <h:p class="lp-rule" aria-hidden="true"></h:p>
   </h:div>
 
   {% assign posts = site.posts | where_exp: "post", "post.draft != true" %}
@@ -64,10 +65,10 @@ layout: null
     {% if post_summary and post_summary != empty %}
     <summary type="html"><![CDATA[{{ post_summary | strip_html | normalize_whitespace }}]]></summary>
     {% endif %}
-    <h:div class="row">
-      <h:span class="post-date">{{ post.date | date: '%m/%Y' }}</h:span>
-      <h:div class="post">
-        <h:a href="{{ post.url | absolute_url }}">{{ post_title }}</h:a>
+    <h:div class="feed-row">
+      <h:span class="c-date">{{ post.date | date: '%Y-%m' }}</h:span>
+      <h:div class="feed-post">
+        <h:a class="feed-title" href="{{ post.url | absolute_url }}">{{ post_title }}</h:a>
         {% if post_summary and post_summary != empty %}
         <h:p class="excerpt">{{ post_summary | strip_html | normalize_whitespace | truncatewords: 40 | xml_escape }}</h:p>
         {% endif %}
@@ -75,4 +76,9 @@ layout: null
     </h:div>
   </entry>
   {% endfor %}
+
+  <h:div class="feed-end">
+    <h:p class="lp-grand">*** END OF FEED ***</h:p>
+    <h:p class="feed-foot"><h:span>&#169; {{ site.time | date: '%Y' }} HUAN TRUONG</h:span> <h:a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</h:a></h:p>
+  </h:div>
 </feed>
