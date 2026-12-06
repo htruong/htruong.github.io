@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include _head.html %}
+</head>
+{% comment %} Every page is one drawing sheet: zone strips, the title block, the content, the footer block. {% endcomment %}
+{% if page.layout == 'post' %}
+  {% capture doc %}TN-{{ page.date | date: '%y%m%d' }}{% endcapture %}
+{% elsif page.layout == 'post-index' %}
+  {% assign doc = 'TN-INDEX' %}
+{% elsif page.layout == 'blog_by_category' %}
+  {% capture doc %}TN-{{ page.slug | upcase }}{% endcapture %}
+{% else %}
+  {% capture doc %}TN-{{ page.url | split: '/' | last | remove: '.html' | upcase | default: 'PAGE' }}{% endcapture %}
+{% endif %}
+{% comment %} A post is sheet n of all posts, oldest first {% endcomment %}
+{% if page.layout == 'post' %}
+  {% for post in site.posts %}{% if post.url == page.url %}{% assign sheet_no = site.posts.size | minus: forloop.index0 %}{% endif %}{% endfor %}
+{% endif %}
+<body class="{{ page.layout }}">
+<div class="sheet">
+  {% include _zones.html %}
+  {% include _navigation.html doc=doc sheet_no=sheet_no %}
+  <main id="main" role="main">
+    {{ content }}
+  </main>
+  {% include _footer.html sheet_no=sheet_no %}
+  {% include _zones.html %}
+</div>
+{% include _scripts.html %}
+</body>
+</html>
